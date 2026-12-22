@@ -8,3 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Ninja build files
+.ninja_deps
+.ninja_log

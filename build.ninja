@@ -1,0 +1,19 @@
+rule mkdir
+    command = mkdir -p $out
+
+rule nbconvert
+    command = jupyter nbconvert --to markdown --output-dir=$output_dir --output=$output_name $in
+
+build journaux/10_intro: mkdir
+build journaux/20_theorie_des_automates: mkdir
+
+build build/10_intro/main.md: nbconvert journaux/10_intro/main.ipynb || journaux/10_intro
+    output_dir = build/10_intro/
+    output_name = main.md
+
+build build/20_theorie_des_automates/main.md: nbconvert journaux/20_theorie_des_automates/main.ipynb || journaux/20_theorie_des_automates
+    output_dir = build/20_theorie_des_automates/
+    output_name = main.md
+
+build all: phony build/10_intro/main.md build/20_theorie_des_automates/main.md
+default all
