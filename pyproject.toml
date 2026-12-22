@@ -7,7 +7,10 @@ authors = [
     { name = "Jonathan Tremesaygues", email = "jonathan@tremesaygues.eu" },
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "ipykernel>=7.4.0",
+    "nbconvert>=7.18.0",
+]
 
 [project.scripts]
 turing = "turing:main"
