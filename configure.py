@@ -18,7 +18,7 @@ rule mkdir
     command = mkdir -p $out
 
 rule nbconvert
-    command = jupyter nbconvert --execute --to markdown --output-dir=$output_dir --output=$output_name $in
+    command = uv run jupyter nbconvert --execute --to markdown --output-dir=$output_dir --output=$output_name $in
 
 """)
     f.writelines(f"build journaux/{journal}: mkdir\n" for journal in JOURNAUX)

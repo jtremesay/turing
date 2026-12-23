@@ -2,7 +2,7 @@ rule mkdir
     command = mkdir -p $out
 
 rule nbconvert
-    command = jupyter nbconvert --execute --to markdown --output-dir=$output_dir --output=$output_name $in
+    command = uv run jupyter nbconvert --execute --to markdown --output-dir=$output_dir --output=$output_name $in
 
 build journaux/10_intro: mkdir
 build journaux/20_theorie_des_automates: mkdir
