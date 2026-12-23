@@ -22,4 +22,3 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           path: build/
-          archive: false
